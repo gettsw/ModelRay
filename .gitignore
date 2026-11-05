@@ -7,3 +7,6 @@ dist/
 model_ray_report/
 experiments/data/
 experiments/runs/
+experiments/gold/items*.json
+experiments/gold/label.html
+experiments/gold/labels*.csv
