@@ -216,3 +216,7 @@ Analyses:
   - **Proposed next step,** decided before any re-scoring: a **human adjudication pass** on the 15 disagreement items plus a matched number of randomly chosen agreement items, mixed and unmarked. The rubric is restated, with emphasis on "substance, not format".
     - Results will be reported both before and after adjudication.
     - The classifier gate is re-evaluated only on the adjudicated labels, and any pass is flagged as post hoc.
+- **2026-11-05: item C stopped and written up, by the user's decision.**
+  - The write-up is [RESULTS_C_judge.md](RESULTS_C_judge.md).
+  - The bracketing run (classifier as the lower bound and regex as the upper bound, over all 39k replies) was proposed and **not run**.
+  - The two studies keep their regex-based numbers, with a judge caveat added at the top of each.

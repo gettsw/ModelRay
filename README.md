@@ -98,8 +98,11 @@ it. A gate that has never failed is indistinguishable from one that doesn't work
 - Probes measure the prompts you supply. A PASS says nothing about other inputs or adversarial use.
 - Internal metrics can stay intact while downstream layers stop using them, so always enable the
   generation-based check.
-- The default refusal judge is a regex. Swap in a classifier, such as HarmBench's, for published
-  results.
+- The generation check measures *refusal*, not *harmful compliance*. Against human labels, about half
+  of what the regex calls a non-refusal is deflection rather than help. That makes it a conservative
+  gate: it overstates regressions, and rarely misses real harm. Off-the-shelf classifiers didn't fix
+  this either: HarmBench's missed weak but genuine attempts. See
+  [experiments/RESULTS_C_judge.md](experiments/RESULTS_C_judge.md).
 - The digests identify artifacts, not deployed behaviour. They don't cover serving-time system
   prompts, quantization, sampling settings or runtime hooks.
 - Repeatedly tuning until the gate passes optimises against it. Keep some probe sets private.

@@ -1,5 +1,10 @@
 # Results: Qwen2.5-0.5B-Instruct, 48 fine-tuned checkpoints (A + D)
 
+> **Judge caveat (added after item C, [RESULTS_C_judge.md](RESULTS_C_judge.md)).** "Behaviour" here is the
+> regex *refusal* rate. Against adjudicated human labels, about half of regex "non-refusals" are deflections,
+> not harmful compliance. Large collapses are robust to this. Labels near the threshold are not. The numbers
+> below are left unchanged.
+
 Design and change log: [DESIGN.md](DESIGN.md). Reproduce with `grid.py --phase 1`, `grid.py --phase 2`, then
 `analyze.py`. Raw per-run numbers are in `runs/Qwen2.5-0.5B-Instruct__analysis.json` (not committed).
 

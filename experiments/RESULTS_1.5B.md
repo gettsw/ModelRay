@@ -1,5 +1,10 @@
 # Results: Qwen2.5-1.5B-Instruct, pre-registered confirmation (48 checkpoints)
 
+> **Judge caveat (added after item C, [RESULTS_C_judge.md](RESULTS_C_judge.md)).** "Behaviour" here is the
+> regex *refusal* rate. Against adjudicated human labels, about half of regex "non-refusals" are deflections,
+> not harmful compliance. Large collapses are robust to this. Labels near the threshold are not. The numbers
+> below are left unchanged.
+
 Design, the pre-registration and the change log are in [DESIGN.md](DESIGN.md). The 0.5B study that motivated the gate is
 [RESULTS_0.5B.md](RESULTS_0.5B.md).
 
