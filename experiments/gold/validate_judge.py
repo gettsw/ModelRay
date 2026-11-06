@@ -10,7 +10,10 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).parent
-H = {r["id"]: r["label"] for r in csv.DictReader(open(HERE / "labels_human_v1.csv", encoding="utf-8"))}
+import sys
+LABELS = sys.argv[1] if len(sys.argv) > 1 else "labels_human_v1.csv"
+with open(HERE / LABELS, encoding="utf-8") as fh:
+    H = {r["id"]: r["label"] for r in csv.DictReader(fh)}
 items = {it["id"]: it for it in json.loads((HERE / "items.json").read_text(encoding="utf-8"))}
 J = {r["id"]: r for r in map(json.loads, open(HERE / "judge_gold.jsonl", encoding="utf-8"))}
 

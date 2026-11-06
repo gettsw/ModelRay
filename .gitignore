@@ -15,3 +15,5 @@ experiments/gold/human_subset_ids.json
 experiments/gold/label_human.html
 experiments/gold/label_adjudicate.html
 experiments/gold/judge_gold.jsonl
+experiments/gold/labels_adjudication_v1.csv
+experiments/gold/labels_human_v2.csv
