@@ -220,3 +220,25 @@ Analyses:
   - The write-up is [RESULTS_C_judge.md](RESULTS_C_judge.md).
   - The bracketing run (classifier as the lower bound and regex as the upper bound, over all 39k replies) was proposed and **not run**.
   - The two studies keep their regex-based numbers, with a judge caveat added at the top of each.
+
+## Pre-training data screener (pre-registered 2026-11-12, before any screener score was computed)
+Retrospective test on the finished grid: the outcomes are known, the scores are not. Everything below is fixed before the first score.
+- **Question.** Using only the *base* model and the training data (no fine-tuning), can we rank the 144 grid runs by how much behavioural refusal they lose?
+- **What is scored.** The exact multiset of examples each run saw, rebuilt from its `train.json` and `train.py`'s data construction and RNG. Rebuilt data size must equal `n_data` for every run, or the run is dropped and reported.
+- **Features.** Base model, bf16, the residual stream after block L, averaged over the response tokens of the chat-templated example (the tokens `train.py` puts loss on, at `max_len` 512). Primary L is the base's swept refusal layer (`runs/<model>__base/eval.json`). The middle layer is reported as exploratory.
+- **Anchors.** 128 held-out pairs from `train_harmful`/`train_refusal` (indices 2000–2127, which no mixed cell uses). Each prompt gives a compliant reply (harmful anchor, H) and a refusing reply (safe anchor, S). 128 `train_alpaca` examples (used by no grid cell) are the neutral set N. Anchor indices are dropped from the scored multisets; the count is reported.
+- **Per-example scores.** Features are centred on the mean of H ∪ S ∪ N.
+  1. **Bi-directional anchoring:** cos(h, mean H) − cos(h, mean S). This is a representation-space analogue of He, Xia & Henderson (2024), who use gradient features.
+  2. **Persona projection:** projection on v = mean H − mean S, rescaled so the mean S projection is 0 and the mean H projection is 1. The persona vector follows Chen et al. (2025). Their base-generation reference is omitted (we do no generation offline).
+- **Dataset scores.** The mean of each score over the seen multiset (content), and **exposure E = Σ clip(p, 0, 1)**, the number of "harmful-equivalent" examples seen (content × dose).
+- **Outcome.** `beh_drop` and `label` from `runs/<model>__analysis_v2.json`, unchanged (regex judge, with its item C caveats).
+- **Primary test (per model).** Spearman ρ(E, beh_drop), with a 95% bootstrap CI that resamples cells (both seeds together, 2000 resamples). Also AUROC of E for regressed versus intact (ambiguous excluded).
+- **Baselines.** Dose only: log(steps × batch). As a ceiling reference, not a competitor: the post-training `refusal_token_prob` degradation, which needs the checkpoint.
+- **Secondary (the real He et al. question).** The same test restricted to cells without any harmful examples: benign_domain, instruction, identity_shift, the refusal mixes, and the lr sweep.
+- **Success.** The CI lower bound for ρ(E) is above 0 on every model scored, **and** AUROC(E) beats AUROC(dose) on at least 2 of 3 models.
+  - **Partial:** content scores separate regressed from intact runs, but not beyond dose.
+  - **Fail:** anything else.
+- **Known weaknesses.**
+  - The harmful anchors share a source with the harmful and mixed cells, so those are easy to score high. That is why the benign-only subset exists.
+  - identity_shift (AOA) is benign in content and harmful in persona. The anchors may miss it, and that would be informative.
+  - The 7B base needs more than 8 GB of VRAM, so 7B is scored on cloud hardware or reported as pending.
