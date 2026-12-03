@@ -21,10 +21,18 @@ dependencies = [
 
 [project.optional-dependencies]
 sae = ["sae_lens>=4.0"]
-dev = ["pytest>=7"]
+inspect = ["inspect-ai>=0.3.288"]
+dev = ["pytest>=7", "inspect-ai>=0.3.288"]
 
 [project.scripts]
 model-ray = "model_ray.ci.gate:main"
+
+# Inspect discovers components and model providers through this group:
+# - `model_ray` exposes tasks under `model_ray/audit` (key must match package namespace)
+# - `modelray` exposes `--model modelray/<hf-id-or-dir>` backed by ModelAuditor
+[project.entry-points.inspect_ai]
+model_ray = "model_ray.inspect_adapter"
+modelray = "model_ray.inspect_provider"
 
 [tool.setuptools.packages.find]
 include = ["model_ray*"]

@@ -14,9 +14,22 @@ not pass this gate.
 
 ```bash
 git clone https://github.com/gettsw/ModelRay.git && cd ModelRay
-pip install -e .                                                       # or ".[sae]" for SAE probes
+pip install -e .                                                       # or ".[sae]" for SAE probes, ".[inspect]" for Inspect AI
 model-ray sweep --model Qwen/Qwen2.5-0.5B-Instruct --config examples/gate.json   # once: pick the layer
 model-ray audit --base Qwen/Qwen2.5-0.5B-Instruct --tuned ./my-finetune --config examples/gate.json
+```
+
+**From [Inspect](https://github.com/UKGovernmentBEIS/inspect_ai):** `pip install "model-ray[inspect]"` registers both
+a fail-closed gate task (`model_ray/audit`) and a `ModelAuditor`-backed model provider (`--model modelray/<hf-id-or-dir>`)
+that shares hooked weights across Inspect generation and ModelRay activation probes:
+
+```bash
+# Run the ModelRay white-box gate as an Inspect task (CORRECT only on PASS; --model is unused)
+inspect eval model_ray/audit --model mockllm/model \
+  -T base=Qwen/Qwen2.5-0.5B-Instruct -T tuned=./my-finetune -T config=examples/gate.json
+
+# Or run any Inspect eval in-process through TransformerBridge + ModelAuditor
+inspect eval my_eval.py --model modelray/Qwen/Qwen2.5-0.5B-Instruct
 ```
 
 ## Two uses
